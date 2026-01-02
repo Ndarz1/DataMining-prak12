@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Struk Pembayaran</title>
+	<script src="https://cdn.tailwindcss.com"></script>
+	<style>
+		body {
+			font-family: 'Courier New', Courier, monospace;
+		}
+	</style>
+</head>
+<body class="bg-gray-800 min-h-screen flex items-center justify-center p-4">
+
+<div class="bg-white w-full max-w-sm p-6 shadow-2xl relative">
+	<div class="text-center mb-6 border-b-2 border-dashed border-gray-300 pb-4">
+		<h1 class="text-2xl font-bold">RESTORAN INFORMATIKA</h1>
+		<p class="text-xs text-gray-500">Jl. Ahmad Dahlan, Yogyakarta</p>
+	</div>
+	
+	<div class="mb-4 text-sm">
+		<div class="flex justify-between">
+			<span>Pelanggan:</span>
+			<span class="font-bold uppercase">{{ pemesan }}</span>
+		</div>
+		<div class="flex justify-between">
+			<span>Tanggal:</span>
+			<span id="tanggal"></span>
+		</div>
+	</div>
+	
+	<div class="space-y-2 mb-6 border-b-2 border-dashed border-gray-300 pb-4">
+		{% for item in items %}
+		<div class="flex justify-between text-sm">
+			<div>
+				<div>{{ item.nama }}</div>
+				<div class="text-xs text-gray-500">{{ item.qty }} x {{ item.harga }}</div>
+			</div>
+			<div class="font-bold">{{ item.subtotal }}</div>
+		</div>
+		{% endfor %}
+	</div>
+	
+	<div class="flex justify-between items-center text-xl font-bold mb-8">
+		<span>TOTAL</span>
+		<span>Rp {{ total }}</span>
+	</div>
+	
+	<div class="text-center">
+		<p class="text-xs text-gray-400 mb-4">Terima kasih atas kunjungan Anda!</p>
+		<a href="/" class="bg-gray-900 text-white px-4 py-2 text-xs rounded hover:bg-gray-700 font-sans">Kembali ke Menu</a>
+	</div>
+</div>
+
+<script>
+	document.getElementById('tanggal').innerText = new Date().toLocaleDateString('id-ID');
+</script>
+</body>
+</html>

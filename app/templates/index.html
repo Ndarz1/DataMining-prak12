@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kasir Restoran Modern</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        claret: {
+                            50: '#fdf3f3',
+                            100: '#fbeae8',
+                            200: '#f7d5d4',
+                            300: '#f0b2b1',
+                            400: '#e78586',
+                            500: '#d95a5e',
+                            600: '#c43a45',
+                            700: '#a52b38',
+                            800: '#8a2735',
+                            900: '#7d2635',
+                            950: '#420f17',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .cart-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .cart-scroll::-webkit-scrollbar-track {
+            background: #fdf3f3;
+        }
+        .cart-scroll::-webkit-scrollbar-thumb {
+            background-color: #e78586;
+            border-radius: 20px;
+        }
+    </style>
+</head>
+<body class="bg-claret-50 text-claret-950 selection:bg-claret-200 selection:text-claret-900">
+
+    <nav class="bg-white/80 backdrop-blur-md sticky top-0 z-50 border-b border-claret-100">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <span class="bg-claret-600 text-white p-2 rounded-xl text-xl">🍽️</span>
+                <h1 class="text-2xl font-bold text-claret-900 tracking-tight">Restoran<span class="text-claret-500">Informatika</span></h1>
+            </div>
+            <div class="text-sm font-medium text-claret-400 bg-claret-50 px-3 py-1 rounded-full">
+                Kasir v2.0
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mx-auto px-4 py-8 lg:py-12 flex flex-col lg:flex-row gap-8 lg:gap-12">
+        
+        <div class="lg:w-2/3 space-y-10">
+            
+            <div>
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-1 h-8 bg-claret-600 rounded-full"></div>
+                    <h2 class="text-2xl font-bold text-claret-800">Menu Makanan</h2>
+                </div>
+                
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
+                    {% for item in makanan %}
+                    <div class="group bg-white rounded-3xl p-3 shadow-xl shadow-claret-100/50 border border-transparent hover:border-claret-200 transition-all duration-300 hover:-translate-y-1">
+                        <div class="relative w-full h-40 overflow-hidden rounded-2xl mb-4">
+                            <img src="{{ item.img }}" alt="{{ item.nama }}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute top-2 right-2 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-lg text-xs font-bold text-claret-700 shadow-sm">
+                                Food
+                            </div>
+                        </div>
+                        <div class="px-2 pb-2">
+                            <h3 class="font-bold text-claret-900 text-lg leading-tight mb-1 truncate">{{ item.nama }}</h3>
+                            <div class="flex flex-col xl:flex-row justify-between items-start xl:items-center mt-3 gap-3">
+                                <p class="text-claret-600 font-bold text-lg">Rp {{ "{:,.0f}".format(item.harga).replace(',', '.') }}</p>
+                                <button onclick="addToCart('{{ item.nama }}', {{ item.harga }})"
+                                        class="w-full xl:w-auto bg-claret-50 text-claret-700 hover:bg-claret-600 hover:text-white px-4 py-2 rounded-xl text-sm font-semibold transition-colors duration-300 flex items-center justify-center gap-2 group-active:scale-95">
+                                    <span>+</span> Pesan
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div>
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-1 h-8 bg-claret-400 rounded-full"></div>
+                    <h2 class="text-2xl font-bold text-claret-800">Menu Minuman</h2>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
+                    {% for item in minuman %}
+                    <div class="group bg-white rounded-3xl p-3 shadow-xl shadow-claret-100/50 border border-transparent hover:border-claret-200 transition-all duration-300 hover:-translate-y-1">
+                        <div class="relative w-full h-40 overflow-hidden rounded-2xl mb-4">
+                            <img src="{{ item.img }}" alt="{{ item.nama }}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute top-2 right-2 bg-claret-50/90 backdrop-blur-sm px-2 py-1 rounded-lg text-xs font-bold text-claret-600 shadow-sm">
+                                Drink
+                            </div>
+                        </div>
+                        <div class="px-2 pb-2">
+                            <h3 class="font-bold text-claret-900 text-lg leading-tight mb-1 truncate">{{ item.nama }}</h3>
+                            <div class="flex flex-col xl:flex-row justify-between items-start xl:items-center mt-3 gap-3">
+                                <p class="text-claret-500 font-bold text-lg">Rp {{ "{:,.0f}".format(item.harga).replace(',', '.') }}</p>
+                                <button onclick="addToCart('{{ item.nama }}', {{ item.harga }})"
+                                        class="w-full xl:w-auto bg-claret-50 text-claret-700 hover:bg-claret-500 hover:text-white px-4 py-2 rounded-xl text-sm font-semibold transition-colors duration-300 flex items-center justify-center gap-2 group-active:scale-95">
+                                    <span>+</span> Pesan
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <div class="lg:w-1/3">
+            <div class="bg-white p-6 rounded-3xl shadow-2xl shadow-claret-200/50 sticky top-28 border border-claret-100">
+                <div class="flex justify-between items-center mb-6 pb-4 border-b border-claret-100">
+                    <h2 class="text-xl font-bold text-claret-900 flex items-center gap-2">
+                        🛒 Pesanan Anda
+                    </h2>
+                    <span id="item-count" class="bg-claret-100 text-claret-700 text-xs font-bold px-2 py-1 rounded-full">0 Item</span>
+                </div>
+
+                <form action="/bayar" method="POST" id="checkoutForm">
+                    <div class="mb-6">
+                        <label class="block text-xs font-bold text-claret-500 uppercase tracking-wider mb-2">Nama Pemesan</label>
+                        <input type="text" name="pemesan" required
+                               class="w-full bg-claret-50 border border-transparent text-claret-900 text-sm rounded-xl focus:ring-2 focus:ring-claret-400 focus:bg-white focus:border-transparent block w-full p-3 transition-all outline-none placeholder-claret-300"
+                               placeholder="Contoh: Budi Santoso">
+                    </div>
+
+                    <div id="cart-items" class="space-y-3 mb-6 max-h-[350px] overflow-y-auto cart-scroll pr-2">
+                        <div class="flex flex-col items-center justify-center py-8 text-claret-300 border-2 border-dashed border-claret-100 rounded-xl">
+                            <span class="text-4xl mb-2">🧾</span>
+                            <span class="text-sm font-medium">Belum ada pesanan</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-claret-900 rounded-2xl p-5 text-white mb-4 shadow-lg shadow-claret-900/20">
+                        <div class="flex justify-between items-center text-sm opacity-80 mb-1">
+                            <span>Subtotal</span>
+                            <span id="subtotal">Rp 0</span>
+                        </div>
+                        <div class="flex justify-between items-center text-2xl font-bold mt-2 pt-2 border-t border-white/20">
+                            <span>Total</span>
+                            <span id="grand-total">Rp 0</span>
+                        </div>
+                    </div>
+
+                    <input type="hidden" name="cart_data" id="cart_input">
+                    
+                    <button type="submit" onclick="prepareSubmit()"
+                            class="w-full bg-claret-600 hover:bg-claret-700 text-white font-bold py-4 rounded-2xl transition-all shadow-lg shadow-claret-500/30 transform active:scale-[0.98] flex justify-center items-center gap-2">
+                        <span>Bayar Sekarang</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M12.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                        </svg>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let cart = [];
+
+        function addToCart(nama, harga) {
+            const existingItem = cart.find(item => item.nama === nama);
+            if (existingItem) {
+                existingItem.qty++;
+                existingItem.subtotal = existingItem.qty * harga;
+            } else {
+                cart.push({ nama: nama, harga: harga, qty: 1, subtotal: harga });
+            }
+            renderCart();
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            renderCart();
+        }
+
+        function formatRupiah(number) {
+            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(number);
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cart-items');
+            const grandTotalEl = document.getElementById('grand-total');
+            const subtotalEl = document.getElementById('subtotal');
+            const countEl = document.getElementById('item-count');
+            
+            container.innerHTML = '';
+            let grandTotal = 0;
+            let totalQty = 0;
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="flex flex-col items-center justify-center py-8 text-claret-300 border-2 border-dashed border-claret-100 rounded-xl">
+                        <span class="text-4xl mb-2">🧾</span>
+                        <span class="text-sm font-medium">Belum ada pesanan</span>
+                    </div>`;
+            }
+
+            cart.forEach((item, index) => {
+                grandTotal += item.subtotal;
+                totalQty += item.qty;
+                container.innerHTML += `
+                    <div class="flex justify-between items-center bg-claret-50 p-3 rounded-xl border border-claret-100 group hover:border-claret-200 transition-colors">
+                        <div>
+                            <div class="font-bold text-claret-900 text-sm">${item.nama}</div>
+                            <div class="text-xs text-claret-500 font-medium mt-1">${item.qty} x ${formatRupiah(item.harga)}</div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="font-bold text-claret-700 text-sm">${formatRupiah(item.subtotal)}</span>
+                            <button type="button" onclick="removeFromCart(${index})"
+                                class="w-6 h-6 flex items-center justify-center rounded-full bg-white text-claret-300 hover:bg-claret-500 hover:text-white transition shadow-sm">
+                                <span class="text-xs font-bold">✕</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            grandTotalEl.innerText = formatRupiah(grandTotal);
+            subtotalEl.innerText = formatRupiah(grandTotal);
+            countEl.innerText = totalQty + " Item";
+        }
+
+        function prepareSubmit() {
+            document.getElementById('cart_input').value = JSON.stringify(cart);
+        }
+    </script>
+</body>
+</html>
